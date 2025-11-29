@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en-ca">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cupcake Catcher 🍰</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --text:#2b2b2b;
+      --panel:#ffffff;
+
+      /* ❇️ Pastel accent colors */
+      --pink:#ff9ac9;
+      --pastel-blue:#a8e6ff;
+      --pastel-green:#b5f7d2; 
+      --soft-blue:#d7f3ff;
+      --soft-green:#e1ffe8;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family: "Proxima Nova", "Montserrat", "Nunito", Arial, sans-serif;
+      color:var(--text);
+      background:#fef7fb;
+    }
+
+    header{
+      background:linear-gradient(180deg, #f4fbff, #ffeef7);
+      border-bottom:1px solid #e3f8ff;
+    }
+
+    .wrap{
+      width:min(960px, 96%);
+      margin:0 auto;
+      padding:12px 0;
+    }
+
+    /* NAVIGATION */
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:10px;
+    }
+    nav .logo{
+      font-weight:600;
+      font-size:1.2rem;
+      color:#55bcd6; /* pastel blue */
+    }
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:14px;
+      padding:0;
+      margin:0;
+    }
+    nav a{
+      text-decoration:none;
+      color:#2b2b2b;
+      font-weight:500;
+      transition:0.2s;
+    }
+    nav a:hover{
+      color:#8cd7a3; /* pastel green */
+    }
+
+    /* HERO SECTION */
+    #hero h1{
+      margin:0 0 6px 0;
+      color:#55bcd6; /* blue title */
+    }
+    #hero p{
+      max-width:480px;
+      margin-bottom:10px;
+    }
+
+    /* Buttons */
+    .btn{
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:25px;
+      border:1px solid #c5f4ff;
+      background:var(--soft-blue);
+      cursor:pointer;
+      font-size:0.95rem;
+      color:#2b2b2b;
+      font-weight:500;
+      transition:0.18s;
+      box-shadow:0 3px 12px rgba(168, 230, 255, 0.4);
+      text-decoration:none;
+    }
+    .btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 5px 16px rgba(168, 230, 255, 0.6);
+    }
+
+    /* MAIN SECTIONS */
+    main{
+      width:min(960px, 96%);
+      margin:20px auto 32px auto;
+      display:flex;
+      flex-direction:column;
+      gap:22px;
+    }
+    section{
+      background:var(--panel);
+      border-radius:14px;
+      border:1px solid #c8f7d8; /* pastel green */
+      padding:14px 16px;
+      box-shadow:0 4px 16px rgba(0,0,0,0.04);
+    }
+    section h2{
+      margin-top:0;
+      margin-bottom:6px;
+      color:#55bcd6;
+    }
+
+    /* HUD */
+    #hud{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    #hud .pill{
+      background:var(--soft-green);
+      border-radius:20px;
+      padding:6px 10px;
+      border:1px solid #b0f4c4;
+    }
+    #hud button{
+      padding:6px 12px;
+      border-radius:10px;
+      background:var(--soft-blue);
+      border:1px solid #b8ecff;
+      cursor:pointer;
+    }
+    #hud button:hover{
+      background:#ccf3ff;
+    }
+
+    canvas{
+      display:block;
+      width:100%;
+      height:auto;
+      border-radius:14px;
+      border:2px solid #c5f4ff;
+      background:#ffffff;
+      box-shadow:0 6px 24px rgba(168, 230, 255, 0.35);
+    }
+
+    /* MEDIA SECTION */
+    .media-grid{
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px;
+      font-size:0.9rem;
+      color:#555;
+    }
+    .media-item{
+      flex:1 1 260px;
+      min-width:0;
+    }
+    .media-item h3{
+      margin:0 0 6px 0;
+      font-size:0.95rem;
+      color:#55bcd6;
+    }
+    .media-img{
+      width:100%;
+      height:auto;
+      border-radius:10px;
+      border:1px solid #c5f4ff;
+      box-shadow:0 3px 12px rgba(168, 230, 255, 0.35);
+      display:block;
+    }
+    .media-video{
+      width:100%;
+      border-radius:10px;
+      border:1px solid #c5f4ff;
+      box-shadow:0 3px 12px rgba(168, 230, 255, 0.35);
+      display:block;
+    }
+
+    footer{
+      text-align:center;
+      font-size:0.85rem;
+      padding:16px 0;
+      color:#777;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER + NAV -->
+  <header id="home">
+    <div class="wrap">
+      <nav>
+        <div class="logo">🍓 Cupcake Catcher</div>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#play">Play</a></li>
+          <li><a href="#instructions">Instructions</a></li>
+          <li><a href="#media">Media</a></li>
+          <li><a href="#credits">Credits</a></li>
+        </ul>
+      </nav>
+
+      <div id="hero">
+        <h1>Catch cupcakes before they hit the floor!</h1>
+        <p>
+          Move your tray left and right using the arrow keys.  
+          Catch cupcakes, avoid missing them, and enjoy the pastel bakery vibes.
+        </p>
+        <a href="#play" class="btn">▶ Play Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PAGE CONTENT -->
+  <main>
+
+    <!-- PLAY SECTION -->
+    <section id="play">
+      <h2>Play</h2>
+      <p>Use your keyboard to catch cupcakes and avoid missing three.</p>
+
+      <div id="hud">
+        <div class="pill">🎯 Score: <span id="score">0</span></div>
+        <div class="pill">❤️ Lives: <span id="lives">3</span></div>
+        <div class="pill">🗺️ Room: <span id="room">1</span></div>
+        <button id="restart">Restart</button>
+      </div>
+
+      <canvas id="game" width="900" height="540"></canvas>
+    </section>
+
+    <!-- INSTRUCTIONS -->
+    <section id="instructions">
+      <h2>Instructions</h2>
+      <p><strong>Instructions</strong></p>
+      <ul>
+        <li>Move using <strong>←</strong> and <strong>→</strong> keys.</li>
+        <li>Cupcakes fall randomly from the top of the screen.</li>
+        <li>Each cupcake you catch adds <strong>1 point</strong> to your score.</li>
+        <li>If a cupcake hits the floor instead of your tray, you lose a life.</li>
+        <li>You start with <strong>3 lives</strong>. When all lives are gone, it’s Game Over.</li>
+        <li>As you collect more cupcakes, the game becomes faster and more challenging.</li>
+        <li>Click the <strong>Restart</strong> button anytime to reset score and lives and play again.</li>
+      </ul>
+    </section>
+
+    <!-- MEDIA SECTION -->
+    <section id="media">
+      <h2>Media</h2>
+      <div class="media-grid">
+        <div class="media-item">
+          <h3>Gameplay Screenshot</h3>
+          <img src="gamescreenshot.png" alt="Cupcake Catcher gameplay screenshot" class="media-img">
+        </div>
+        <div class="media-item">
+          <h3>Gameplay Video</h3>
+          <video controls class="media-video">
+            <source src="Cupcake Catcher game play.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDITS -->
+    <section id="credits">
+      <h2>Credits</h2>
+      <p><strong>Developer:</strong> Shahd Alhudhud</p>
+      <p><strong>Assets:</strong> All visuals (cupcakes, tray, shelves, backgrounds) are drawn using HTML5 Canvas and JavaScript shapes.</p>
+      <p><strong>Tools:</strong></p>
+      <ul>
+        <li>Visual Studio Code – for coding HTML, CSS, and JavaScript.</li>
+        <li>HTML5 Canvas + JavaScript – for all 2D graphics and game logic.</li>
+        <li>Xbox Game Bar / Windows screen recorder – for capturing gameplay video.</li>
+        <li>Git + GitHub Pages – to host the game website online.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>© 2025 Cupcake Catcher – Created by Shahd</footer>
+
+  <!-- 🎮 GAME SCRIPT -->
+  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+
+    const scoreEl=document.getElementById('score');
+    const livesEl=document.getElementById('lives');
+    const roomEl=document.getElementById('room');
+    document.getElementById('restart').addEventListener('click', resetGame);
+
+    const keys={};
+    addEventListener('keydown', e=>keys[e.key]=true);
+    addEventListener('keyup', e=>keys[e.key]=false);
+
+    let score, lives, room, gameOver;
+    let cupcakes, spawnTimer, speedScale;
+    let tray, theme;
+
+    const THEMES=[
+      {name:'Pastel Kitchen',bgTop:'#ffeef7',bgBottom:'#fff8fb',shelf:'#ffd7eb',floor:'#ffe0ec',sprinkle:'#ff9ac9'},
+      {name:'Candy Shop',bgTop:'#e9f8ff',bgBottom:'#f8fcff',shelf:'#c6f1ff',floor:'#dff6ff',sprinkle:'#8bd3ff'}
+    ];
+
+    function makeTray(){
+      return {w:120,h:22,x:canvas.width/2-60,y:canvas.height-70,speed:7};
+    }
+
+    function rand(min,max){return Math.random()*(max-min)+min;}
+    function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
+
+    function makeCupcake(){
+      const r=rand(12,18);
+      return{
+        x:rand(r,canvas.width-r), y:-r-10, r:r,
+        vy:rand(2.0,3.2)*speedScale, vx:rand(-0.5,0.5),
+        caught:false, missed:false,
+        color:Math.random()<0.5?'#ffb3d9':'#ffcfe8'
+      };
+    }
+
+    function circleHitsRect(cx,cy,r,rx,ry,rw,rh){
+      const closestX=clamp(cx,rx,rx+rw);
+      const closestY=clamp(cy,ry,ry+rh);
+      const dx=cx-closestX;
+      const dy=cy-closestY;
+      return dx*dx+dy*dy<=r*r;
+    }
+
+    function updateUI(){
+      scoreEl.textContent=score;
+      livesEl.textContent=lives;
+      roomEl.textContent=room;
+    }
+
+    function resetGame(){
+      score=0; lives=3; room=1; gameOver=false;
+      cupcakes=[]; speedScale=1; tray=makeTray();
+      spawnTimer=0; theme=THEMES[0]; updateUI();
+    }
+
+    function nextRoom(){
+      room++; theme=THEMES[(room-1)%THEMES.length];
+      speedScale+=0.25; cupcakes=[];
+    }
+
+    function update(dt){
+      if(gameOver) return;
+
+      let dx=0;
+      if(keys['ArrowLeft']) dx-=tray.speed;
+      if(keys['ArrowRight']) dx+=tray.speed;
+      tray.x=clamp(tray.x+dx,10,canvas.width-tray.w-10);
+
+      spawnTimer-=dt;
+      if(spawnTimer<=0){
+        cupcakes.push(makeCupcake());
+        spawnTimer=Math.max(300,800-score*10);
+      }
+
+      for(const c of cupcakes){
+        c.x+=c.vx; c.y+=c.vy;
+
+        if(!c.caught && !c.missed && circleHitsRect(c.x,c.y,c.r,tray.x,tray.y,tray.w,tray.h)){
+          c.caught=true; score++; updateUI();
+          if(score>0 && score%15===0){ nextRoom(); updateUI(); }
+        }
+
+        if(!c.caught && !c.missed && c.y>canvas.height-50){
+          c.missed=true; lives--; updateUI();
+          if(lives<=0) { gameOver=true; }
+        }
+      }
+
+      cupcakes=cupcakes.filter(c=>!(c.caught||(c.missed&&c.y>canvas.height+50)));
+    }
+
+    function drawBackground(){
+      const g=ctx.createLinearGradient(0,0,0,canvas.height);
+      g.addColorStop(0,theme.bgTop); g.addColorStop(1,theme.bgBottom);
+      ctx.fillStyle=g; ctx.fillRect(0,0,canvas.width,canvas.height);
+
+      ctx.fillStyle=theme.shelf;
+      ctx.fillRect(60,120,canvas.width-120,14);
+      ctx.fillRect(60,190,canvas.width-120,14);
+      ctx.fillRect(60,260,canvas.width-120,14);
+
+      ctx.fillStyle=theme.floor;
+      ctx.fillRect(0,canvas.height-40,canvas.width,40);
+    }
+
+    function drawTray(){
+      ctx.fillStyle='#55bcd6'; 
+      ctx.fillRect(tray.x,tray.y,tray.w,tray.h);
+      ctx.fillStyle='#ccefff';
+      ctx.fillRect(tray.x,tray.y,tray.w,6);
+    }
+
+    function drawCupcake(c){
+      ctx.beginPath();
+      ctx.arc(c.x,c.y,c.r,0,Math.PI*2);
+      ctx.fillStyle=c.color;
+      ctx.fill();
+
+      ctx.fillStyle=theme.sprinkle;
+      for(let i=0;i<6;i++){
+        let a=(i/6)*Math.PI*2;
+        let sx=c.x+Math.cos(a)*c.r*0.6;
+        let sy=c.y+Math.sin(a)*c.r*0.6;
+        ctx.fillRect(sx-1,sy-1,2,2);
+      }
+
+      ctx.fillStyle='#f7bfbf';
+      ctx.fillRect(c.x-c.r*0.7,c.y+c.r*0.2,c.r*1.4,c.r*0.8);
+    }
+
+    function drawHUD(){
+      if(gameOver){
+        ctx.fillStyle='rgba(0,0,0,0.35)';
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle='#2b2b2b';
+        ctx.font='bold 44px "Proxima Nova", Montserrat, Nunito';
+        ctx.textAlign='center';
+        ctx.fillText('Game Over', canvas.width/2,canvas.height/2-16);
+        ctx.font='18px "Proxima Nova", Montserrat';
+        ctx.fillText('Click Restart to play again',canvas.width/2,canvas.height/2+18);
+      }
+    }
+
+    let last=performance.now();
+    function loop(now){
+      const dt=now-last; last=now;
+      update(dt);
+      drawBackground();
+      cupcakes.forEach(c=>!c.caught && drawCupcake(c));
+      drawTray();
+      drawHUD();
+      requestAnimationFrame(loop);
+    }
+
+    resetGame();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
+
+
